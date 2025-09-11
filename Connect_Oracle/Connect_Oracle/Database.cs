@@ -1,5 +1,7 @@
 ﻿using Oracle.ManagedDataAccess.Client;
 using System;
+using System.IO;
+using System.Linq;
 
 namespace Connect_Oracle
 {
@@ -24,10 +26,13 @@ namespace Connect_Oracle
 
         public static bool Connect()
         {
+            var file_path = "F:\\Tài liệu\\Bài tập\\BMCSDL\\Connect_Oracle\\Connect_Oracle\\Account.txt";
+            GetHostInfo(file_path);
+
             string connsys = "";
             try
             {
-                if (User.ToUpper().Equals("SYS"))
+                if (User.ToUpper().Trim().Equals("SYS"))
                 {
                     connsys = ";DBA Privilege=SYSDBA";
                 }
@@ -53,6 +58,29 @@ namespace Connect_Oracle
                 Connect();
             }
             return Conn;
+        }
+
+        private static void GetHostInfo(string file_name)
+        {
+            try
+            {
+                var dict = File.ReadAllLines(file_name)
+                    .Where(line => line.Contains(":"))
+                    .Select(line => line.Split(':'))
+                    .ToDictionary(parts => parts[0].ToLower().Trim(), parts => parts[1]);
+
+                var host = dict["host"];
+                var port = dict["port"];
+                var sid = dict["sid"];
+                var user = dict["user"];
+                var pass = dict["pass"];
+
+                Set_Database(host, port, sid, user, pass);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error reading config file: {ex.Message}");
+            }
         }
     }
 }

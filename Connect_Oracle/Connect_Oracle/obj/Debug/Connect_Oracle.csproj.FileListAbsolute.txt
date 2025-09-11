@@ -33,3 +33,4 @@ F:\Tài liệu\Bài tập\BMCSDL\Connect_Oracle\Connect_Oracle\obj\Debug\Connect
 F:\Tài liệu\Bài tập\BMCSDL\Connect_Oracle\Connect_Oracle\obj\Debug\Connect_Oracle.exe
 F:\Tài liệu\Bài tập\BMCSDL\Connect_Oracle\Connect_Oracle\obj\Debug\Connect_Oracle.pdb
 F:\Tài liệu\Bài tập\BMCSDL\Connect_Oracle\Connect_Oracle\obj\Debug\Connect_Oracle.exe.config
+F:\Tài liệu\Bài tập\BMCSDL\Connect_Oracle\Connect_Oracle\obj\Debug\Connect_Oracle.Home.resources
